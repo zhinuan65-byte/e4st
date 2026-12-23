@@ -1,68 +1,68 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct NODE{
+typedef struct NODE {
     int value;
     struct NODE* next;
-}node,*nodePTR;
+} node, *nodePTR;
 
-nodePTR CreateList(int num){
-    nodePTR head=(nodePTR)malloc(sizeof(node));
-    if(head==NULL)return NULL;
-    head->value=num;
-    head->next=NULL;
+nodePTR CreateList(int num) {
+    nodePTR head = (nodePTR)malloc(sizeof(node));
+    if (head == NULL) return NULL;
+    head->value = num;
+    head->next = NULL;
     return head;
 }
 
-nodePTR ListAddFromHead(nodePTR head,int num){
-   nodePTR newnode=(nodePTR)malloc(sizeof(node));
-   newnode->next=head;
-   newnode->value=num;
-   return newnode;
+nodePTR ListAddFromHead(nodePTR head, int num) {
+    nodePTR newnode = (nodePTR)malloc(sizeof(node));
+    if (newnode == NULL) return head;
+    newnode->value = num;
+    newnode->next = head;
+    return newnode;
 }
 
-nodePTR ListAddFromTail(nodePTR head,int num){
-   nodePTR newnode=(nodePTR)malloc(sizeof(node));
-   nodePTR tail=head;
-   while(tail->next){
-    tail=tail->next;
-   }
-   newnode->next=NULL;
-   tail->next=newnode;
-   newnode->value=num;
-   return head;
+nodePTR ListAddFromTail(nodePTR head, int num) {
+    nodePTR newnode = (nodePTR)malloc(sizeof(node));
+    if (newnode == NULL) return head;
+    newnode->value = num;
+    newnode->next = NULL;
+    if (head == NULL) return newnode;
+    nodePTR tail = head;
+    while (tail->next) {
+        tail = tail->next;
+    }
+    tail->next = newnode;
+    return head;
 }
 
-nodePTR ListRemoveHead(nodePTR head){
+nodePTR ListRemoveHead(nodePTR head) {
     if (head) {
         nodePTR p = head->next;
         free(head);
         return p;
-}
+    }
     return NULL;
 }
 
-nodePTR ListRemoveTail(nodePTR head){
-    if (head == NULL) {
-        return NULL;
-    }
+nodePTR ListRemoveTail(nodePTR head) {
+    if (head == NULL) return NULL;
     if (head->next == NULL) {
         free(head);
         return NULL;
     }
-    nodePTR tail=head;
-    while(tail->next->next){
-        tail=tail->next;
+    nodePTR tail = head;
+    while (tail->next->next) {
+        tail = tail->next;
     }
     free(tail->next);
-    tail->next=NULL;
+    tail->next = NULL;
     return head;
 }
 
-void FreeList(nodePTR head){
+void FreeList(nodePTR head) {
     nodePTR cur = head;
-    while(cur){
+    while (cur) {
         nodePTR tmp = cur->next;
         free(cur);
         cur = tmp;

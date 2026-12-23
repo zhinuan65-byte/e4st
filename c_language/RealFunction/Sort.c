@@ -29,6 +29,20 @@ void BubbleSort(int *destination,int amount){//n^2 stable
     }
 }
 
+void InsertionSort(int *destination,int amount){//n^2 stable
+    for(int i=1;i<amount;i++){
+        for(int j=0;j<i;j++){
+            if(destination[i]<destination[j]){
+                int temp=destination[i];
+                for(int k=i;k>j;k--){
+                    destination[k]=destination[k-1];
+                }
+                destination[j]=temp;
+                break;
+            }
+        }
+    }
+}
 
 void merge(int a[], int temp[], int left, int mid, int right) {
     int i = left, j = mid + 1, k = left;
@@ -47,3 +61,27 @@ void mergeSort(int a[], int temp[], int left, int right) {
     mergeSort(a, temp, mid + 1, right);
     merge(a, temp, left, mid, right);
 }
+
+int partition(int *a, int left, int right){
+    int pivot = a[right];
+    int i = left - 1;
+    for(int j = left; j < right; j++){
+        if(a[j] <= pivot){
+            i++;
+            swap(&a[i],&a[j]);
+        }
+    }
+    i++;
+    swap(&a[i],&a[right]);
+    return i;
+}
+
+void quickSort(int *a, int left, int right){
+    if(left < right){
+        int p = partition(a, left, right);
+        quickSort(a, left, p - 1);
+        quickSort(a, p + 1, right);
+    }
+}
+
+
