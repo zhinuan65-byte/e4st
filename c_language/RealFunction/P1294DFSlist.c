@@ -1,40 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-
-
-#if 1
-int g[21][21];
-int vis[21];
-int n, m, ans;
-
-void dfs(int u, int len) {
-    if (len > ans) ans = len;
-    for (int v = 1; v <= n; v++) {
-        if (g[u][v] && !vis[v]) {
-            vis[v] = 1;
-            dfs(v, len + g[u][v]);
-            vis[v] = 0;
-        }
-    }
-}
-
-int main() {
-    scanf("%d%d", &n, &m);
-    for (int i = 0; i < m; i++) {//邻接矩阵存图
-        int a, b, w;
-        scanf("%d%d%d", &a, &b, &w);
-        g[a][b] = g[b][a] = w;
-    }
-    for (int i = 1; i <= n; i++) {
-        memset(vis, 0, sizeof(vis));
-        vis[i] = 1;
-        dfs(i, 0);
-    }
-    printf("%d", ans);
-    return 0;
-}
-
-#elif 0
 
 typedef struct node {
     int adjvex;           // 邻接点编号
@@ -53,6 +19,7 @@ int ans = 0;              // 全局最长路程
 // DFS回溯：u当前点，cur_len已走长度
 void dfs(int u, int cur_len) {
     if (cur_len > ans) ans = cur_len;   // 更新最大值
+    
     JD* p = AdjList[u].firstarc;        // 遍历u的所有邻接边
     while (p) {
         int v = p->adjvex;
@@ -101,7 +68,7 @@ int main() {
         dfs(i, 0);                      // 从i出发，初始长度0
     }
     
-    printf("%d\n", ans);
+    printf("%d", ans);
     
     // 4. 释放内存（好习惯）
     for (int i = 1; i <= n; i++) {
@@ -115,5 +82,3 @@ int main() {
     
     return 0;
 }
-
-#endif

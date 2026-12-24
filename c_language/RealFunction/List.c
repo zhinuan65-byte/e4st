@@ -19,7 +19,7 @@ nodePTR ListAddFromHead(nodePTR head, int num) {
     if (newnode == NULL) return head;
     newnode->value = num;
     newnode->next = head;
-    return newnode;
+    return newnode;//这个是head
 }
 
 nodePTR ListAddFromTail(nodePTR head, int num) {
